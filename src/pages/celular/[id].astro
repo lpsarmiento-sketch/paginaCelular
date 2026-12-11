@@ -1,0 +1,50 @@
+﻿---
+import Layout from "../../layouts/Layout.astro";
+import { products, money } from "../../data/products";
+import { ShoppingCart } from "@lucide/astro";
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+
+<Layout title={p.name}>
+  <a class="link" href="/catalogo/">
+    ← Volver al catálogo
+  </a>
+  <article class="detail">
+    <div class="photo">
+      <img src={p.image} alt={p.name} />
+    </div>
+    <section>
+      <small>{p.brand}</small>
+      <h1>{p.name}</h1>
+      <div class="deal">
+        {money(p.price)} <del>{money(p.old)}</del>
+      </div>
+      <p>
+        {p.stock ? p.stock + " unidades disponibles" : "Agotado"} · IVA del 15 %
+        al comprar
+      </p>
+      <button class="primary" data-add={p.id} disabled={!p.stock}>
+        <ShoppingCart /> Agregar al carrito
+      </button>
+      <h2>Especificaciones</h2>
+      <dl>
+        {Object.entries({
+          Almacenamiento: p.gb + " GB",
+          RAM: p.ram + " GB",
+          Pantalla: p.screen,
+          "Cámara principal": p.camera,
+          Procesador: p.chip,
+          Conectividad: "5G",
+        }).map(([key, value]) => (
+          <div class="row">
+            <dt>{key}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </article>
+</Layout>

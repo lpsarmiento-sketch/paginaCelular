@@ -1,0 +1,50 @@
+﻿---
+import Card from "./Card.astro";
+import { products } from "../data/products";
+import { ArrowRight, Heart } from "@lucide/astro";
+const { home = false } = Astro.props;
+const Heading = home ? "h2" : "h1";
+---
+
+<section id="catalog">
+  <div class="row">
+    <Heading>{home ? "Celulares destacados" : "Catálogo de celulares"}</Heading>
+    {home && (
+      <a class="link" href="/catalogo/">
+        Ver todos <ArrowRight />
+      </a>
+    )}
+  </div>
+  <form id="filters">
+    <select aria-label="Marca" id="brand">
+      <option value="">Todas las marcas</option>
+      {[...new Set(products.map((p) => p.brand))].map((b) => (
+        <option>{b}</option>
+      ))}
+    </select>
+    <select aria-label="Precio" id="price">
+      <option value="">Precio</option>
+      <option value="1">Hasta $400</option>
+      <option value="2">Más de $400 hasta $800</option>
+      <option value="3">Más de $800</option>
+    </select>
+    <select aria-label="Almacenamiento" id="gb">
+      <option value="">Almacenamiento</option>
+      {[128, 256, 512].map((g) => (
+        <option value={g}>{g} GB</option>
+      ))}
+    </select>
+    <button type="button" id="favorites" aria-pressed="false">
+      <Heart /> Favoritos
+    </button>
+    <button type="reset" hidden>
+      Limpiar filtros
+    </button>
+  </form>
+  <p role="status" id="results"></p>
+  <div class="grid">
+    {products.map((p) => (
+      <Card p={p} />
+    ))}
+  </div>
+</section>

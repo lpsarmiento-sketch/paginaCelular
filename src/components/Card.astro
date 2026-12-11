@@ -1,0 +1,38 @@
+﻿---
+import { ShoppingCart, Heart } from "@lucide/astro";
+import { money } from "../data/products";
+const { p } = Astro.props;
+---
+
+<article class="card" data-id={p.id}>
+  <button class="heart" aria-pressed="false" aria-label={"Favorito " + p.name}>
+    <Heart />
+  </button>
+  <a href={"/celular/" + p.id + "/"}>
+    <div class="photo">
+      <span>−{Math.round((1 - p.price / p.old) * 100)}%</span>
+      <img src={p.image} alt={p.name} />
+    </div>
+    <small>{p.brand}</small>
+    <h3>{p.name}</h3>
+    <div class="muted">
+      {p.gb} GB · {p.ram} GB RAM · {p.camera}
+    </div>
+  </a>
+  <p class:list={{ available: p.stock }}>
+    {p.stock ? "● Disponible" : "Agotado"}
+  </p>
+  <div class="row">
+    <div>
+      <strong>{money(p.price)}</strong> <del>{money(p.old)}</del>
+    </div>
+    <button
+      class="primary"
+      disabled={!p.stock}
+      data-add={p.id}
+      aria-label={"Agregar " + p.name}
+    >
+      <ShoppingCart />
+    </button>
+  </div>
+</article>

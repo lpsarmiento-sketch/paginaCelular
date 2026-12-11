@@ -1,11 +1,64 @@
+﻿---
+import Layout from "../layouts/Layout.astro";
+import Catalog from "../components/Catalog.astro";
+import { products } from "../data/products";
+import { ArrowRight, ChevronLeft, ChevronRight, Zap } from "@lucide/astro";
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
----
-
-<Layout>
-	<Welcome />
+<Layout title="Inicio">
+  <section class="hero" aria-label="Promociones" aria-live="polite">
+    {[products[0], products[4]].map((p, i) => (
+      <div class="slide" hidden={i !== 0}>
+        <div class="copy">
+          <span class="pill">
+            <Zap size={15} fill="currentColor" /> Oferta especial
+          </span>
+          <h1>{p.name}</h1>
+          <p>
+            {i
+              ? "Diseño en aluminio. Cámara de 48 MP."
+              : "Titanio. Potencia. Inteligencia."}
+          </p>
+          <div class="deal">
+            ${p.price} <del>${p.old}</del>
+          </div>
+          <a class="primary" href={"/celular/" + p.id + "/"}>
+            Ver producto <ArrowRight />
+          </a>
+        </div>
+        <div class="art">
+          <img src={p.image} alt={p.name} />
+        </div>
+      </div>
+    ))}
+    <div class="dots">
+      <button aria-label="Oferta 1" aria-pressed="true"></button>
+      <button aria-label="Oferta 2" aria-pressed="false"></button>
+    </div>
+    <div class="arrows">
+      <button aria-label="Oferta anterior">
+        <ChevronLeft />
+      </button>
+      <button aria-label="Oferta siguiente">
+        <ChevronRight />
+      </button>
+    </div>
+  </section>
+  <Catalog home />
 </Layout>
+<script>
+  const slides = document.querySelectorAll<HTMLElement>(".slide");
+  const dots = document.querySelectorAll(".dots button");
+  function show(index: number) {
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== index;
+      dots[i].setAttribute("aria-pressed", String(i === index));
+    });
+  }
+  dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+  document
+    .querySelectorAll(".arrows button")
+    .forEach((btn) =>
+      btn.addEventListener("click", () => show(slides[0].hidden ? 0 : 1)),
+    );
+</script>

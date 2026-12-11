@@ -1,0 +1,47 @@
+﻿---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Contacto">
+  <section class="contact">
+    <h1>Contacto</h1>
+    <p>
+      ¿Tienes dudas sobre algún equipo? Puedes preparar una consulta en tu
+      aplicación de correo.
+    </p>
+    <p>
+      Esta tienda es una demostración. La dirección de ejemplo no recibe
+      mensajes.
+    </p>
+    <a
+      class="primary"
+      href="mailto:contacto@example.com?subject=Consulta%20Nexa"
+    >
+      contacto@example.com
+    </a>
+    <h2 id="faq">Preguntas frecuentes</h2>
+    {[
+      [
+        "¿Cómo puedo comparar equipos?",
+        "Filtra el catálogo por marca, almacenamiento y precio. Abre cada equipo para consultar sus especificaciones.",
+      ],
+      [
+        "¿Los precios incluyen IVA?",
+        "Los precios se muestran en dólares antes de impuestos. El carrito añade el 15 % de IVA al subtotal.",
+      ],
+      [
+        "¿Se realiza algún cobro o envío?",
+        "No. La compra es simulada. Usa datos ficticios y evita introducir información bancaria.",
+      ],
+      [
+        "¿Cómo recupero mi carrito?",
+        "Vuelve desde el mismo navegador con el almacenamiento local habilitado. El carrito se vacía al confirmar la simulación.",
+      ],
+    ].map(([q, a]) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </section>
+</Layout>
